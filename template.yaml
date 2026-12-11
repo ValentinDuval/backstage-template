@@ -25,8 +25,8 @@ spec:
           type: string
           description: The description of your repository
 
-steps:
-  - action: github:repo:create
-    name: Create a new GitHub repository
-    input:
-      repoUrl: ${{parameters.RepoUrlPicker}}
+  steps:
+    - action: github:repo:create
+      name: Create a new GitHub repository
+      input:
+        repoUrl: ${{parameters.RepoUrlPicker}}
