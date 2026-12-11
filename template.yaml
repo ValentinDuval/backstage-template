@@ -3,7 +3,7 @@ apiVersion: scaffolder.backstage.io/v1beta3
 # https://backstage.io/docs/features/software-catalog/descriptor-format#kind-template
 kind: Template
 metadata:
-  name: generated-example-template
+  name: valentin-backstage-templates
   title: Generate Empty Github Repository
   description: Create a new Github Repository
 spec:
