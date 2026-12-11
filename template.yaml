@@ -1,0 +1,32 @@
+
+apiVersion: scaffolder.backstage.io/v1beta3
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-template
+kind: Template
+metadata:
+  name: generated-example-template
+  title: Generate Empty Github Repository
+  description: Create a new Github Repository
+spec:
+  owner: user:guest
+  type: service
+  # These parameters are used to generate the input form in the frontend, and are
+  # used to gather input data for the execution of the template.
+  parameters:
+    - title: Choose a name
+      required:
+        - RepoUrlPicker
+      properties:
+        RepoUrlPicker:
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options: {}
+        description:
+          title: Description
+          type: string
+          description: The description of your repository
+
+steps:
+  - action: github:repo:create
+    name: Create a new GitHub repository
+    input:
+      repoUrl: ${{parameters.RepoUrlPicker}}
